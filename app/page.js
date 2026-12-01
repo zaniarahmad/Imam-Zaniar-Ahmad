@@ -162,7 +162,9 @@ export default function Home() {
               key={option.title}
             >
               <div className="card-icon-row">
-                <span className="card-icon"><Icon name={option.icon} /></span>
+                <span className="home-service-icon" aria-hidden="true">
+                  <Image src={`/images/icons/nikah-${option.icon}-3d.webp`} alt="" width={96} height={96} sizes="96px" />
+                </span>
                 <span className="card-meta">{option.label}</span>
               </div>
               <h3>{option.title}</h3>
