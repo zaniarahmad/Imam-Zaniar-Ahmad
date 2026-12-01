@@ -5,7 +5,7 @@ import { useState } from 'react';
 import CopyTextButton from './copy-text-button';
 
 export default function BioTabs({ longBio, shortBio }) {
-  const [activeBio, setActiveBio] = useState('long');
+  const [activeBio, setActiveBio] = useState('short');
   const isLong = activeBio === 'long';
   const bio = isLong ? longBio : shortBio;
 

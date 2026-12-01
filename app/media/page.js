@@ -109,6 +109,9 @@ export default function MediaPage() {
             Imam Zaniar Ahmad for a confirmed event, program, article, podcast,
             or community announcement.
           </p>
+          <section className="press-bio press-bio--hero" aria-label="Approved biographies">
+            <BioTabs longBio={standardBio} shortBio={shortBio} />
+          </section>
         </div>
         <aside className="media-kit-hero__asset" aria-label="Transparent headshot download">
           <figure className="media-kit-hero__portrait">
@@ -134,18 +137,6 @@ export default function MediaPage() {
             </a>
           </div>
         </aside>
-      </section>
-
-      <section className="section section--compact press-bio" aria-labelledby="approved-bio-title">
-        <div className="press-bio__heading">
-          <span className="eyebrow">Approved Biography</span>
-          <h2 id="approved-bio-title">Bio for Programs and Introductions</h2>
-          <p>
-            This biography may be used as written for event pages, speaker
-            introductions, programs, articles, and media coverage.
-          </p>
-        </div>
-        <BioTabs longBio={standardBio} shortBio={shortBio} />
       </section>
 
       <section className="section section--compact media-downloads" aria-labelledby="media-downloads-title">
