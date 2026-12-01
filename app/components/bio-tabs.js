@@ -48,13 +48,6 @@ export default function BioTabs({ longBio, shortBio }) {
         <p>{bio}</p>
         <div className="press-bio__actions">
           <CopyTextButton text={bio} label={isLong ? 'Copy Long Bio' : 'Copy Short Bio'} />
-          <a
-            className="button button--primary"
-            href="/downloads/media/imam-zaniar-ahmad-approved-bio.txt"
-            download="imam-zaniar-ahmad-approved-bio.txt"
-          >
-            Download Both Bios <span aria-hidden="true">↓</span>
-          </a>
         </div>
       </div>
     </article>
