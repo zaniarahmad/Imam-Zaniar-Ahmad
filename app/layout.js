@@ -202,7 +202,7 @@ gtag('config', ${JSON.stringify(ga4Id)}, { anonymize_ip: true });`}
 
             <div>
               <p className="footer-heading">Explore</p>
-              <ul className="footer-links">
+              <ul className="footer-links footer-links--explore">
                 {sitePathLinks.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href}>{link.label}</Link>

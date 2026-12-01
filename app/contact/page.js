@@ -142,7 +142,7 @@ export default function ContactPage() {
 
         <article className="contact-route contact-route--general">
           <div className="contact-route__top">
-            <span className="contact-route__icon"><Icon name="instagram" /></span>
+            <span className="contact-route__icon instagram-colour"><Icon name="instagram" /></span>
             <p className="card-meta">Learn More About Imam Zaniar</p>
             <span className="contact-route__number">03</span>
           </div>
@@ -157,7 +157,7 @@ export default function ContactPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Icon name="instagram" /> View Instagram
+            <span className="instagram-colour instagram-colour--small"><Icon name="instagram" /></span> View Instagram
           </a>
         </article>
       </section>
