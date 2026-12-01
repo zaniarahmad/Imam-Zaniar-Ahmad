@@ -1,4 +1,5 @@
 import { siteContent } from '../lib/site-content';
+import {blogCategories} from '../lib/blog-categories';
 
 export default function sitemap() {
   const routes = [
@@ -33,5 +34,5 @@ export default function sitemap() {
     lastModified: new Date(location.updated || '2026-09-24'),
   }));
 
-  return [...staticUrls, ...locationUrls, ...blogUrls];
+  return [...staticUrls, ...locationUrls, ...blogUrls,...blogCategories.map(c=>({url:`${siteContent.siteUrl}/blog/category/${c.id}`}))];
 }

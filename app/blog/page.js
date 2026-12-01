@@ -1,18 +1,19 @@
 import Link from 'next/link';
 
 import BlogFilter from '../components/blog-filter';
+import BlogSearch from '../components/blog-search';
 import Icon from '../components/ui-icon';
 import { buildMetadata } from '../../lib/metadata';
 import { siteContent } from '../../lib/site-content';
 
-export const metadata = buildMetadata({
+export function generateMetadata({searchParams}) {return buildMetadata({
   title: 'Blog and Resources',
   description:
     'Read practical guidance about Nikah preparation, Muslim wedding planning in Ontario, marriage officiation, Islamic talks, and community service.',
-  path: '/blog',
-});
+  path: Number(searchParams.page)>1 ? `/blog?page=${Number(searchParams.page)}` : '/blog',
+});}
 
-export default function BlogIndexPage() {
+export default function BlogIndexPage({searchParams}) {
   return (
     <div className="page-shell">
       <section className="blog-masthead">
@@ -21,7 +22,8 @@ export default function BlogIndexPage() {
       </section>
 
       <section className="section blog-index-section">
-        <BlogFilter posts={siteContent.blogPosts} />
+        <BlogSearch posts={siteContent.blogPosts.map(({slug,title,excerpt,category})=>({slug,title,excerpt,category}))} />
+        <BlogFilter posts={siteContent.blogPosts} page={searchParams.page} />
       </section>
 
       <section className="section section--muted section--compact">

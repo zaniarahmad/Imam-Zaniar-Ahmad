@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+export default function BlogSearch({posts}){const [query,setQuery]=useState('');const matches=query.trim()?posts.filter(p=>`${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(query.trim().toLowerCase())):[];return <section className="section--compact"><label htmlFor="article-search">Search articles</label><input id="article-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by topic or title" style={{display:'block',padding:'12px',margin:'12px 0',width:'100%',maxWidth:520,fontSize:16}}/>{query.trim()&&<><p role="status">{matches.length} articles found</p><ul>{matches.map(p=><li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>)}</ul></>}</section>;}

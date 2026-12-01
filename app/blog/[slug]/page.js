@@ -10,6 +10,7 @@ import Icon from '../../components/ui-icon';
 import { parseArticleMarkdown } from '../../../lib/blog-markdown';
 import { buildBreadcrumbJsonLd, buildMetadata } from '../../../lib/metadata';
 import { siteContent } from '../../../lib/site-content';
+import {categoryUrl} from '../../../lib/blog-categories';
 
 export function generateStaticParams() {
   return siteContent.blogPosts.map((post) => ({ slug: post.slug }));
@@ -154,6 +155,7 @@ function RichArticle({ post }) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', item: siteContent.siteUrl },
     { name: 'Blog', item: `${siteContent.siteUrl}/blog` },
+    { name: post.category, item: `${siteContent.siteUrl}${categoryUrl(post.category)}` },
     { name: post.title, item: articleUrl },
   ]);
 
@@ -167,7 +169,7 @@ function RichArticle({ post }) {
       <article className="editorial-article">
         <header className="editorial-article__header">
           <nav className="editorial-article__breadcrumb" aria-label="Breadcrumb">
-            <Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span>{post.category}</span>
+            <Link href="/blog">Blog</Link><span aria-hidden="true">/</span><Link href={categoryUrl(post.category)}>{post.category}</Link>
           </nav>
           <span className="eyebrow">{post.category}</span>
           <h1>{post.title}</h1>
@@ -327,5 +329,6 @@ export default function BlogArticlePage({ params }) {
   const post = siteContent.blogPosts.find((entry) => entry.slug === params.slug);
   if (!post) notFound();
 
-  return <div className="page-shell">{post.markdown ? <RichArticle post={post} /> : <LegacyArticle post={post} />}</div>;
+  const related=siteContent.blogPosts.filter(p=>p.slug!==post.slug&&p.category===post.category).slice(0,3);
+  return <div className="page-shell">{post.markdown ? <RichArticle post={post} /> : <LegacyArticle post={post} />}<section className="section"><h2>Continue exploring {post.category}</h2><Link href={categoryUrl(post.category)}>Browse all {post.category} articles</Link><ul>{related.map(p=><li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>)}</ul></section></div>;
 }
