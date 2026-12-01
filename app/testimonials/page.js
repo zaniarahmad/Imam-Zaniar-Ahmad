@@ -21,7 +21,7 @@ const trustMetrics = [
   { icon: 'ring', value: '300+', label: 'Nikkahs Officiated' },
   {
     icon: 'star',
-    value: String(siteContent.reviews.reportedCount),
+    value: siteContent.reviews.countLabel,
     label: '5-Star Google Reviews',
     href: siteContent.reviews.googleBusinessProfileUrl,
   },
@@ -71,7 +71,7 @@ const featuredReviews = [
 export const metadata = buildMetadata({
   title: 'Nikah Reviews and Testimonials',
   description:
-    'Explore 127 five-star Google reviews and community feedback for Imam Zaniar Ahmad, with 300+ Nikkahs and appearances at 1,000+ events since 2017.',
+    `Explore ${siteContent.reviews.countLabel} five-star Google reviews and community feedback for Imam Zaniar Ahmad, with 300+ Nikkahs and appearances at 1,000+ events since 2017.`,
   path: '/testimonials',
 });
 
@@ -182,7 +182,7 @@ export default function TestimonialsPage() {
           href={siteContent.reviews.googleBusinessProfileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="View Imam Zaniar Ahmad's 127 five-star reviews on Google"
+          aria-label={`View Imam Zaniar Ahmad's ${siteContent.reviews.countLabel} five-star reviews on Google`}
         >
           <div className="reviews-showcase__stars" aria-label="Google review community">
             {[0, 1, 2, 3, 4].map((star) => (
@@ -190,7 +190,7 @@ export default function TestimonialsPage() {
             ))}
           </div>
           <span className="eyebrow eyebrow--light">Google Reviews</span>
-          <strong>{siteContent.reviews.reportedCount}</strong>
+          <strong>{siteContent.reviews.countLabel}</strong>
           <p>five-star reviews on Google from couples, families, and community members</p>
           <div className="reviews-showcase__monogram" aria-hidden="true">G</div>
         </a>
