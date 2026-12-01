@@ -7115,7 +7115,8 @@ body {
   border-color: var(--brass);
 }
 
-.blog-filter__button[aria-pressed='true'] {
+.blog-filter__button[aria-pressed='true'],
+.blog-filter__button[aria-current='page'] {
   border-color: var(--forest);
   background: var(--forest);
   color: var(--paper);
