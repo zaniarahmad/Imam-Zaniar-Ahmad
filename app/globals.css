@@ -3788,6 +3788,10 @@ li + li {
 
 .icon--dimensional { object-fit: contain; }
 .contact-route--general > .button { align-self: center; }
+.contact-route--general .contact-route__icon.instagram-colour {
+  background: radial-gradient(circle at 28% 105%, #ffd776 0%, #f39b34 22%, #e43d69 48%, #b52cac 70%, #6257d5 100%) !important;
+  color: #fff !important;
+}
 
 /* Compact cards and shared footer: keep space proportional to the content. */
 .home-page .service-path {
