@@ -7049,6 +7049,18 @@ body {
 }
 
 /* Blog and article layouts */
+.blog-page .blog-masthead{min-height:0;padding:2rem 0 1.5rem;gap:1rem}
+.blog-page .blog-masthead h1{font-size:clamp(3rem,6vw,5rem);line-height:1}
+.blog-page .blog-masthead__line{width:2.5rem}
+.blog-page .blog-index-section{padding-top:1.5rem}
+.blog-page .blog-browser__toolbar{margin-bottom:1.5rem}
+.blog-search{margin-left:auto;position:relative}
+.blog-search__toggle{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink);cursor:pointer;font-size:28px}
+.blog-search__toggle:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.blog-search__panel{position:absolute;right:0;top:calc(100% + 10px);width:min(420px,80vw);padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;z-index:20}
+.blog-search__panel input{width:100%;padding:12px;border:1px solid var(--line);font:inherit;font-size:16px;box-sizing:border-box}
+.blog-search__panel ul{max-height:45vh;overflow:auto;padding-left:20px}
+.blog-search__panel li{margin:10px 0}
 .blog-masthead {
   position: relative;
   display: flex;

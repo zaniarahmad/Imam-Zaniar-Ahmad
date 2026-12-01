@@ -15,14 +15,14 @@ export function generateMetadata({searchParams}) {return buildMetadata({
 
 export default function BlogIndexPage({searchParams}) {
   return (
-    <div className="page-shell">
+    <div className="page-shell blog-page">
       <section className="blog-masthead">
         <span className="blog-masthead__line" aria-hidden="true" />
         <h1>Blog</h1>
+        <BlogSearch posts={siteContent.blogPosts.map(({slug,title,excerpt,category})=>({slug,title,excerpt,category}))} />
       </section>
 
       <section className="section blog-index-section">
-        <BlogSearch posts={siteContent.blogPosts.map(({slug,title,excerpt,category})=>({slug,title,excerpt,category}))} />
         <BlogFilter posts={siteContent.blogPosts} page={searchParams.page} />
       </section>
 
