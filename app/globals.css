@@ -3786,7 +3786,11 @@ li + li {
   object-position: center 24%;
 }
 
-.icon--dimensional { object-fit: contain; }
+.icon--dimensional {
+  object-fit: contain;
+  scale: 1.25;
+  transform-origin: center;
+}
 .contact-route--general > .button { align-self: center; }
 .contact-route--general .contact-route__icon.instagram-colour {
   background: radial-gradient(circle at 28% 105%, #ffd776 0%, #f39b34 22%, #e43d69 48%, #b52cac 70%, #6257d5 100%) !important;
