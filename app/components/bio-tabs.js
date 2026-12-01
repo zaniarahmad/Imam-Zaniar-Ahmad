@@ -11,6 +11,7 @@ export default function BioTabs({ longBio, shortBio }) {
 
   return (
     <article className="press-bio__card">
+      <div className="press-bio__toolbar">
       <div className="press-bio__tabs" role="tablist" aria-label="Biography length">
         <button
           id="long-bio-tab"
@@ -37,6 +38,8 @@ export default function BioTabs({ longBio, shortBio }) {
           Short Bio
         </button>
       </div>
+        <CopyTextButton key={activeBio} text={bio} label={isLong ? 'Copy Long Bio' : 'Copy Short Bio'} />
+      </div>
 
       <div
         id="approved-bio-panel"
@@ -46,9 +49,6 @@ export default function BioTabs({ longBio, shortBio }) {
       >
         <span className="card-meta">{isLong ? 'Standard approved bio' : 'Short approved bio'}</span>
         <p>{bio}</p>
-        <div className="press-bio__actions">
-          <CopyTextButton text={bio} label={isLong ? 'Copy Long Bio' : 'Copy Short Bio'} />
-        </div>
       </div>
     </article>
   );

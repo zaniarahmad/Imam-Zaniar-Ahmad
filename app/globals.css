@@ -3973,7 +3973,55 @@ li + li {
 }
 
 .press-bio--hero .press-bio__tabs {
+  margin-bottom: 0;
+}
+
+.press-bio__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 1rem;
+}
+
+.press-bio__toolbar .copy-text-button {
+  margin-left: auto;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+}
+
+.press-bio--hero .press-bio__panel p {
+  margin-bottom: 0;
+}
+
+@media (min-width: 901px) {
+  .media-kit-page .media-kit-hero {
+    align-items: stretch;
+  }
+
+  .media-kit-hero__copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .media-kit-hero .press-bio--hero {
+    display: flex;
+    flex: 1;
+  }
+
+  .press-bio--hero .press-bio__card {
+    width: 100%;
+  }
+
+  .media-kit-hero__asset {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .media-kit-hero__download {
+    margin-top: auto;
+  }
 }
 
 .media-kit-hero__copy {
