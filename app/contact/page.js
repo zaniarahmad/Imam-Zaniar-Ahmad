@@ -157,7 +157,7 @@ export default function ContactPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span className="instagram-colour instagram-colour--small"><Icon name="instagram" /></span> View Instagram
+            View Instagram
           </a>
         </article>
       </section>

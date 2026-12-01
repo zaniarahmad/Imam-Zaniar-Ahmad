@@ -1,3 +1,13 @@
+import Image from 'next/image';
+
+const dimensionalIcons = new Set([
+  'ring', 'document', 'layers', 'book', 'heart', 'community', 'sparkle',
+  'mapPin', 'calendar', 'message', 'microphone', 'school', 'building',
+  'video', 'globe', 'compass', 'phone', 'headphones', 'podium',
+  'technology', 'mosque', 'handshake', 'gift', 'clipboard', 'person',
+  'camera', 'servingDish', 'clock', 'star',
+]);
+
 const icons = {
   ring: (
     <>
@@ -198,6 +208,21 @@ const icons = {
 };
 
 export default function Icon({ name, className = '' }) {
+  if (dimensionalIcons.has(name) || name === 'form' || name === 'phoneMessage') {
+    const asset = name === 'form' ? 'clipboard' : name === 'phoneMessage' ? 'phone' : name;
+    const filename = ['ring', 'document', 'layers'].includes(asset) ? `nikah-${asset}-3d` : `${asset}-3d`;
+    return (
+      <Image
+        src={`/images/icons/${filename}.webp`}
+        width={24}
+        height={24}
+        alt=""
+        aria-hidden="true"
+        className={`icon icon--dimensional ${className}`.trim()}
+        unoptimized
+      />
+    );
+  }
   return (
     <svg
       className={`icon ${className}`.trim()}

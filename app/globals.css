@@ -3786,6 +3786,9 @@ li + li {
   object-position: center 24%;
 }
 
+.icon--dimensional { object-fit: contain; }
+.contact-route--general > .button { align-self: center; }
+
 /* Compact cards and shared footer: keep space proportional to the content. */
 .home-page .service-path {
   padding: 1.25rem;
