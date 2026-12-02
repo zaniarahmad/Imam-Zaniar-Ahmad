@@ -22,6 +22,9 @@ export default function ContactPage() {
         <div className="page-hero__copy">
           <span className="eyebrow">Contact and Booking</span>
           <h1>Choose the Right Way to Reach Imam Zaniar</h1>
+          <a className="contact-hero__down" href="#contact-options" aria-label="Jump to Nikah booking and lecture contact options">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7" /></svg>
+          </a>
         </div>
         <figure className="page-hero__media page-hero__media--landscape">
           <Image
@@ -36,7 +39,7 @@ export default function ContactPage() {
         </figure>
       </section>
 
-      <section className="contact-route-grid" aria-label="Ways to contact Imam Zaniar Ahmad">
+      <section id="contact-options" className="contact-route-grid" aria-label="Ways to contact Imam Zaniar Ahmad">
         <article className="contact-route contact-route--nikah">
           <div className="contact-route__top">
             <span className="contact-route__icon"><Icon name="form" /></span>
