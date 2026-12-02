@@ -50,7 +50,7 @@ export default function ContactPage() {
           </div>
           <h2>Book a Nikah</h2>
           <p>
-            Use the booking form for a religious Nikah (Katb Kitab), Ontario
+            Use the booking form for a religious Nikah, Ontario
             legal marriage officiation, or both services together.
           </p>
           <div className="contact-route__footer contact-route__footer--nikah">
@@ -174,7 +174,7 @@ export default function ContactPage() {
           </h2>
           <p>
             A complimentary decorative Islamic marriage certificate printed on
-            sturdy legal-size cardstock, brought to your Nikah (Katb Kitab)
+            sturdy legal-size cardstock, brought to your Nikkah
             ceremony and filled out on the day so your family has a beautiful
             keepsake from the occasion.
           </p>
@@ -243,7 +243,7 @@ export default function ContactPage() {
             <h3>For a Nikah</h3>
             <p>
               Have the date, city, venue, and whether you need a religious
-              Nikkah (Katb Kitab) ceremony, Ontario legal officiation, or both.
+              Nikkah ceremony, Ontario legal officiation, or both.
             </p>
           </article>
           <article>
@@ -270,7 +270,7 @@ export default function ContactPage() {
         <span className="eyebrow">Learn Before Booking</span>
         <h2>Explore the Services First</h2>
         <p>
-          Review the Nikah (Katb Kitab) and lecture pages if you are still
+          Review the Nikah and lecture pages if you are still
           deciding which service or contact method fits your plans.
         </p>
         <div className="content-actions content-actions--center">

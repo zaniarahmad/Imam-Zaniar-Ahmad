@@ -54,7 +54,7 @@ export default function BlogFilter({ posts, category, page }) {
               height={post.coverHeight}
               sizes="(max-width: 820px) 92vw, 44vw"
             />
-            <div className="blog-card__copy">
+            <Link className="blog-card__copy" href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
               <div className="blog-card__topline">
                 <span className="blog-card__category">{post.category}</span>
                 <span className="blog-card__read-time">{post.readTime}</span>
@@ -62,14 +62,14 @@ export default function BlogFilter({ posts, category, page }) {
               <h2>{post.title}</h2>
               <p>{post.excerpt}</p>
               <div className="blog-card__footer">
-                <Link className="text-link" href={`/blog/${post.slug}`}>
+                <span className="text-link">
                   Read article <span aria-hidden="true">&rarr;</span>
-                </Link>
+                </span>
                 <time dateTime={post.date} className="blog-card__date">
                   {dateFormatter.format(new Date(post.date))}
                 </time>
               </div>
-            </div>
+            </Link>
           </article>
         ))}
       </div>

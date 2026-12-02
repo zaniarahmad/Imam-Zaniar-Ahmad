@@ -122,7 +122,7 @@ export default function LocationPage({ params }) {
             <h2>Choose the Ceremony You Need</h2>
           </div>
           <p className="section-lead">
-            Book a religious Nikah (katb kitab), Ontario legal marriage
+            Book a religious Nikkah (katb kitab), Ontario legal marriage
             officiation, or both services together.
           </p>
         </div>

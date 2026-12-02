@@ -50,7 +50,7 @@ export default function Home() {
           <span className="eyebrow eyebrow--light">Imam Zaniar Ahmad</span>
           <h1>Nikah Imam Serving Toronto to Niagara</h1>
           <p className="hero__lead">
-            Religious Nikah ceremonies and legal Ontario marriage officiation
+            Religious Nikkah ceremonies and legal Ontario marriage officiation
             in Toronto, Mississauga, Hamilton, Niagara Falls, and nearby
             communities.
           </p>
