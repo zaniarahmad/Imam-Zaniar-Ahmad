@@ -1244,7 +1244,7 @@ li + li {
   grid-template-columns: minmax(190px, 1fr) auto minmax(180px, 1fr);
   align-items: center;
   gap: 1.5rem;
-  min-height: 68px;
+  min-height: 60px;
 }
 
 .brand {
@@ -1308,7 +1308,7 @@ li + li {
 .nav-more summary {
   color: #3d4c45;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 650;
   letter-spacing: 0.02em;
   transition: color 0.2s ease;
@@ -1791,8 +1791,9 @@ li + li {
   right: -1rem;
   bottom: 2.8rem;
   display: grid;
-  width: min(250px, 74%);
-  padding: 1rem 1.2rem;
+  width: min(200px, 65%);
+  padding: 0.8rem 0.9rem;
+  text-align: center;
   border: 1px solid rgba(255, 253, 248, 0.2);
   border-radius: 16px;
   background: rgba(248, 242, 228, 0.92);
@@ -3073,7 +3074,7 @@ li + li {
   }
 
   .site-nav a {
-    font-size: 0.74rem;
+    font-size: 0.81rem;
   }
 
   .button--header {
@@ -3346,7 +3347,7 @@ li + li {
 
 @media (max-width: 540px) {
   .site-header__inner {
-    min-height: 64px;
+    min-height: 58px;
   }
 
   .brand__mark {
