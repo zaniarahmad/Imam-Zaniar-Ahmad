@@ -210,7 +210,7 @@ const icons = {
 export default function Icon({ name, className = '' }) {
   if (dimensionalIcons.has(name) || name === 'form' || name === 'phoneMessage') {
     const asset = name === 'form' ? 'clipboard' : name === 'phoneMessage' ? 'phone' : name;
-    const filename = ['ring', 'document', 'layers'].includes(asset) ? `nikah-${asset}-3d` : `${asset}-3d`;
+    const filename = asset === 'phone' ? 'smartphone-3d' : ['ring', 'document', 'layers'].includes(asset) ? `nikah-${asset}-3d` : `${asset}-3d`;
     return (
       <Image
         src={`/images/icons/${filename}.webp`}
