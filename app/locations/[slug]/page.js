@@ -91,6 +91,30 @@ export default function LocationPage({ params }) {
         </div>
       </section>
 
+      {['toronto-gta', 'mississauga-brampton'].includes(location.slug) ? (
+        <section className="section section--compact" aria-labelledby="ceremony-approach-title">
+          <div className="section-heading section-heading--editorial">
+            <div>
+              <span className="eyebrow">Your Ceremony, Thoughtfully Led</span>
+              <h2 id="ceremony-approach-title">A Warm, Meaningful Nikkah for Everyone in the Room</h2>
+            </div>
+            <p className="section-lead">In {location.slug === 'toronto-gta' ? 'Toronto and the GTA' : 'Mississauga and Brampton'}, your Nikah can be joyful, welcoming, and firmly rooted in Islamic principles.</p>
+          </div>
+          <div className="about-hero__bio">
+            <p>Some couples worry that their ceremony will feel overly serious or turn to controversial topics. Imam Zaniar takes a different approach: a lighthearted reminder focused on giving the bride and groom practical keys to a beautiful marriage, rather than an uncomfortable lecture.</p>
+            <p>The reminder is delivered in English, with Quranic verses and hadith recited in Arabic and their meaning explained in English. Whether guests are Muslim, of another faith, or have different levels of religious familiarity, the aim is for everyone to understand and feel included.</p>
+            <p>Through beautiful stories from the life of Prophet Muhammad (peace and blessings be upon him), Imam Zaniar reflects on his kindness to his wives and what couples can learn from his example. The reminder explores the wonder of finding one another, the Quranic image of spouses as garments (libas) for each other, and building a loving friendship rooted in care, protection, and the shared hope of Jannah.</p>
+          </div>
+          <div className="card-grid card-grid--three">
+            <article className="service-card"><h3>English Reminder, Arabic Recitation</h3><p>Accessible explanations keep the message meaningful for mixed-faith families and guests with different levels of religious understanding.</p></article>
+            <article className="service-card"><h3>Arabic or Urdu Acceptance</h3><p>For Arab audiences, the offer and acceptance can be conducted in Arabic. Couples who would like the familiar Urdu wording can request “Aap ko qubool hai?” three times.</p></article>
+            <article className="service-card"><h3>A Personal Welcome</h3><p>Let Imam Zaniar know the languages your guests speak. He can begin with a greeting in their language, without implying that the full reminder will be delivered in it.</p></article>
+          </div>
+          <p className="small-copy">Pricing is provided in the booking form. Share your date, venue, and service requirements to plan the next steps.</p>
+          <a className="text-link" href={siteContent.contact.nikahBookingForm} target="_blank" rel="noopener noreferrer" data-analytics-lead-type="nikah">View Pricing and Request Your Nikah Date <span aria-hidden="true">&rarr;</span></a>
+        </section>
+      ) : null}
+
       <section className="section section--compact">
         <div className="section-heading section-heading--editorial">
           <div>

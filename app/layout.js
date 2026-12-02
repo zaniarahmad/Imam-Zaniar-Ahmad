@@ -99,6 +99,25 @@ export default function RootLayout({ children }) {
           '@id': `${siteContent.siteUrl}/#person`,
         },
       },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${siteContent.siteUrl}/#business`,
+        name: siteContent.name,
+        url: siteContent.siteUrl,
+        image: `${siteContent.siteUrl}${siteContent.heroImage}`,
+        description: siteContent.shortDescription,
+        telephone: siteContent.contact.phoneHref.replace('tel:', ''),
+        founder: { '@id': `${siteContent.siteUrl}/#person` },
+        areaServed: siteContent.serviceAreas.map((name) => ({ '@type': 'City', name })),
+        sameAs: [siteContent.contact.instagram, siteContent.contact.linkedin],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Nikah and Ontario marriage officiation',
+          itemListElement: ['Religious Nikah ceremony', 'Ontario legal marriage officiation', 'Combined Nikah and legal officiation'].map((name) => ({
+            '@type': 'Offer', itemOffered: { '@type': 'Service', name, provider: { '@id': `${siteContent.siteUrl}/#person` } },
+          })),
+        },
+      },
     ],
   };
 
