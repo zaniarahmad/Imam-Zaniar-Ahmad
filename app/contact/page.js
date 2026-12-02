@@ -22,11 +22,6 @@ export default function ContactPage() {
         <div className="page-hero__copy">
           <span className="eyebrow">Contact and Booking</span>
           <h1>Choose the Right Way to Reach Imam Zaniar</h1>
-          <p className="section-lead">
-            Nikkah (Katb Kitab) bookings and lecture or fundraising requests
-            each have a dedicated contact method. Instagram offers a closer
-            look at Imam Zaniar&apos;s reminders, community work, and updates.
-          </p>
         </div>
         <figure className="page-hero__media page-hero__media--landscape">
           <Image
