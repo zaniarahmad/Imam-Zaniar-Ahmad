@@ -57,7 +57,7 @@ export default function Home() {
 
           <div className="hero-actions">
             <Link
-              className="button button--cream"
+              className="button button--burgundy"
               href="/contact"
             >
               Book a Nikah
@@ -65,14 +65,13 @@ export default function Home() {
             <Link className="button button--gold" href="/nikah">
               Explore Nikah Services
             </Link>
-            <Link className="button button--outline-light" href="/lectures">
+            <Link className="button button--gold" href="/lectures">
               Speaking &amp; Fundraising
             </Link>
           </div>
           <p className="hero-response-note">
             <Icon name="clock" />
             <strong>{siteContent.contact.nikahResponseTime}</strong>
-            <span>after using the Nikah form on the Contact page</span>
           </p>
 
           <div className="hero__secondary-actions">

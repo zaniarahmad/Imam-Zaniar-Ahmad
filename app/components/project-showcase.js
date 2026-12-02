@@ -7,9 +7,13 @@ export default function ProjectShowcase({ compact = false }) {
   return (
     <div className={`project-showcase${compact ? ' project-showcase--compact' : ''}`}>
       {siteContent.projects.map((project, index) => (
-        <article
+        <a
           key={project.name}
           className={`project-story project-story--${project.slug}`}
+          href={project.href}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={project.linkText}
         >
           <div className="project-story__visual">
             <Image
@@ -30,11 +34,11 @@ export default function ProjectShowcase({ compact = false }) {
             </div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            <a href={project.href} target="_blank" rel="noreferrer noopener">
+            <span className="project-story__visit">
               {project.linkText} <Icon name="arrow" />
-            </a>
+            </span>
           </div>
-        </article>
+        </a>
       ))}
     </div>
   );

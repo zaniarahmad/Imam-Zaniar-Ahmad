@@ -52,12 +52,32 @@ export default function OntarioServiceMap({ compact = false }) {
             />
           </g>
 
+          <g transform="translate(9 6) scale(1.055)">
+            <path d="M374 474 Q374 456 390 447 L409 450 419 462 405 475 390 481Z" fill="#c5a15a" fillOpacity=".22" stroke="#e3c57f" strokeWidth="1.8" strokeDasharray="3 2" />
+            {[
+              ['Niagara Falls', 392, 493], ['Hamilton', 372, 483],
+              ['Burlington', 375, 476], ['Oakville', 382, 471],
+              ['Mississauga', 388, 465], ['Toronto', 398, 461],
+              ['Brampton', 383, 458], ['Vaughan', 394, 451],
+              ['Markham', 403, 451], ['Scarborough', 408, 459],
+            ].map(([city, x, y]) => (
+              <g key={city} transform={`translate(${x} ${y})`}>
+                <title>{city}</title>
+                <path d="M0 0C-2-3-4-5-4-7a4 4 0 0 1 8 0C4-5 2-3 0 0Z" fill="#6b203b" stroke="#fff4df" strokeWidth=".8" />
+                <circle cy="-7" r="1.2" fill="#fff4df" />
+              </g>
+            ))}
+            <text x="425" y="448" fill="#f6e8c8" fontSize="10">GTA</text>
+            <path d="M422 450 410 455" stroke="#e3c57f" fill="none" />
+          </g>
+
           <g className="ontario-map__north" aria-hidden="true">
             <path d="M34 89 42 67 50 89 42 83Z" />
             <text x="42" y="105" textAnchor="middle">N</text>
           </g>
 
         </svg>
+        <p className="service-map__legend">Burgundy pins: Niagara to Hamilton and Toronto. Dashed outline: approximate GTA service area, not an administrative boundary.</p>
       </div>
 
       <div className="service-map__regions" aria-label="Ontario service areas by region">
