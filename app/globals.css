@@ -10338,8 +10338,9 @@ body {
   margin-top: 0;
 }
 .contact-page .contact-hero .page-hero__media img {
-  max-height: 280px;
-  object-position: center 24%;
+  max-height: 360px;
+  aspect-ratio: 1;
+  object-position: center top;
 }
 .contact-page .contact-route-grid { margin-top: 0; }
 
