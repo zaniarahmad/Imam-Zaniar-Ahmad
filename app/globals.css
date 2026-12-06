@@ -11353,6 +11353,8 @@ body {
 }
 .contact-route__services { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1.25rem; padding-left: 1.1rem; margin: 0; color: var(--muted); font-size: 0.9rem; }
 .contact-route__services li { list-style: disc; margin: 0; line-height: 1.5; }
+.contact-nikah-services { margin: 0; padding-left: 1.1rem; color: var(--paper); }
+.contact-nikah-services li { list-style: disc; margin: 0; line-height: 1.7; }
 .contact-instagram-link { display: inline-flex; align-items: center; gap: .55rem; color: var(--forest); font-size: 1rem; font-weight: 700; text-decoration: none; min-height: 44px; }
 .contact-instagram-link svg { width: 40px; height: 40px; flex: none; }
 .contact-instagram-link:hover span { text-decoration: underline; text-underline-offset: 4px; }

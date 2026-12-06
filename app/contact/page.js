@@ -47,10 +47,10 @@ export default function ContactPage() {
             <h2 className="card-meta contact-route__label">Nikah &amp; Marriage Officiation</h2>
             <span className="contact-route__number">01</span>
           </div>
-          <p>
-            Use the booking form for a religious Nikah, Ontario
-            legal marriage officiation, or both services together.
-          </p>
+          <ul className="contact-nikah-services">
+            <li>Nikkah Ceremony</li>
+            <li>Ontario legal officiation</li>
+          </ul>
           <div className="contact-route__footer contact-route__footer--nikah">
             <div className="response-time-badge">
               <Icon name="clock" />
