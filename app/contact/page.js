@@ -28,10 +28,10 @@ export default function ContactPage() {
         </div>
         <figure className="page-hero__media page-hero__media--landscape">
           <Image
-            src={siteContent.photos.nikahSigningMoment}
+            src="/images/imam-zaniar/imam-zaniar-contact-signing.webp"
             alt="Imam Zaniar Ahmad guiding a groom through Nikkah documents"
-            width={1206}
-            height={1491}
+            width={960}
+            height={834}
             priority
             quality={70}
             sizes="(max-width: 820px) 92vw, 40vw"
