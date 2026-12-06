@@ -51,7 +51,6 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID || 'G-KLS3Q0KPD9';
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-KJ822DDV';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || 'z0vdb3ksnf';
   const personJsonLd = {
@@ -155,20 +154,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             />
           </noscript>
         ) : null}
-        {ga4Id ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-              strategy="lazyOnload"
-            />
-            <Script id="google-analytics" strategy="lazyOnload">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', ${JSON.stringify(ga4Id)}, { anonymize_ip: true });`}
-            </Script>
-          </>
-        ) : null}
+        {/* GA4 is configured by GTM; a second gtag loader duplicates downloads and page views. */}
         <ConversionTracking />
         <script
           type="application/ld+json"
