@@ -11353,15 +11353,16 @@ body {
 }
 .contact-route__services { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1.25rem; padding-left: 1.1rem; margin: 0; color: var(--muted); font-size: 0.9rem; }
 .contact-route__services li { list-style: disc; margin: 0; line-height: 1.5; }
-.contact-instagram-tile { position: relative; display: grid; place-items: center; width: 240px; height: 240px; max-width: 100%; background: #fff; border-radius: 42px; color: var(--forest); text-decoration: none; justify-self: center; align-self: center; box-shadow: 0 12px 30px rgba(18,45,36,.08); }
-.contact-instagram-tile svg { width: 214px; height: 214px; grid-area: 1 / 1; }
-.contact-instagram-tile > span { grid-area: 1 / 1; align-self: end; margin-bottom: 40px; font-size: 1rem; font-weight: 700; background: white; padding-inline: 8px; z-index: 1; }
-.contact-instagram-tile:hover { box-shadow: 0 12px 30px rgba(98,40,215,.16); }
-.contact-instagram-tile:focus-visible { outline: 3px solid var(--brass); outline-offset: 5px; }
+.contact-instagram-link { display: inline-flex; align-items: center; gap: .55rem; color: var(--forest); font-size: 1rem; font-weight: 700; text-decoration: none; min-height: 44px; }
+.contact-instagram-link svg { width: 40px; height: 40px; flex: none; }
+.contact-instagram-link:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.contact-instagram-link:focus-visible { outline: 3px solid var(--brass); outline-offset: 5px; }
+.contact-page #contact-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-page .contact-hero__down { display: flex; margin-inline: auto; justify-self: center; }
 .footer-links.footer-links--explore { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem 1.2rem; max-width: 850px; }
 .footer-links--explore li { display: flex; align-items: baseline; gap: 0.4rem; }
 .footer-links--explore li::before { content: '\2022'; color: var(--brass); }
-@media (min-width: 821px) and (max-width: 1050px) { .contact-instagram-tile { grid-column: 1 / -1; } }
+@media (max-width: 820px) { .contact-page #contact-options { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
   .contact-route__services { grid-template-columns: 1fr; }
   .contact-route__footer--nikah { grid-template-columns: 1fr; justify-items: start; }

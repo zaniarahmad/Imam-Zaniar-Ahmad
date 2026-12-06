@@ -133,14 +133,7 @@ export default function ContactPage() {
                 <Icon name="message" /> Text
               </a>
             </div>
-          </div>
-          <p className="phone-channel-note">
-            <Icon name="phone" />
-            Call or text only. Not on Whatsapp
-          </p>
-        </article>
-
-        <a className="contact-instagram-tile" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Visit @zanahmad on Instagram">
+        <a className="contact-instagram-link" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Visit @zanahmad on Instagram">
           <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
             <defs><linearGradient id="contact-instagram-gradient" x1="15" y1="185" x2="180" y2="15" gradientUnits="userSpaceOnUse"><stop stopColor="#f9ce34"/><stop offset=".35" stopColor="#ee2a7b"/><stop offset="1" stopColor="#6228d7"/></linearGradient></defs>
             <rect x="14" y="14" width="172" height="172" rx="48" stroke="url(#contact-instagram-gradient)" strokeWidth="10"/>
@@ -149,6 +142,12 @@ export default function ContactPage() {
           </svg>
           <span>@zanahmad</span>
         </a>
+          </div>
+          <p className="phone-channel-note">
+            <Icon name="phone" />
+            Call or text only. Not on Whatsapp
+          </p>
+        </article>
       </section>
 
       <section
