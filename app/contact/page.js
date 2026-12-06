@@ -44,10 +44,9 @@ export default function ContactPage() {
         <article className="contact-route contact-route--nikah">
           <div className="contact-route__top">
             <span className="contact-route__icon"><Icon name="form" /></span>
-            <p className="card-meta">Nikah and Marriage Officiation</p>
+            <h2 className="card-meta contact-route__label">Nikah &amp; Marriage Officiation</h2>
             <span className="contact-route__number">01</span>
           </div>
-          <h2><a className="contact-route__title-link" href={siteContent.contact.nikahBookingForm} target="_blank" rel="noopener noreferrer" data-analytics-lead-type="nikah">Book a Nikah</a></h2>
           <p>
             Use the booking form for a religious Nikah, Ontario
             legal marriage officiation, or both services together.
@@ -56,8 +55,8 @@ export default function ContactPage() {
             <div className="response-time-badge">
               <Icon name="clock" />
               <span>
-                <small>Guaranteed</small>
-                {siteContent.contact.nikahResponseTime}
+                <span>1-24 Hour Guaranteed</span>
+                <span>Response Time</span>
               </span>
             </div>
             <a
@@ -100,14 +99,16 @@ export default function ContactPage() {
         <article className="contact-route contact-route--lectures">
           <div className="contact-route__top">
             <span className="contact-route__icon"><Icon name="phoneMessage" /></span>
-            <p className="card-meta">Lectures and Fundraising</p>
+            <h2 className="card-meta contact-route__label">Lectures &amp; Fundraising</h2>
             <span className="contact-route__number">02</span>
           </div>
-          <h2>Call or Text</h2>
-          <p>
-            For khutbahs, lectures, workshops, mosque fundraising, charity
-            appeals, and community events.
-          </p>
+          <ul className="contact-route__services">
+            <li>Khutbahs &amp; lectures</li>
+            <li>Workshops</li>
+            <li>Mosque fundraising</li>
+            <li>Charity appeals</li>
+            <li>Community events</li>
+          </ul>
           <div className="contact-route__footer contact-route__footer--lectures">
             <a
               className="contact-route__phone"
@@ -135,30 +136,19 @@ export default function ContactPage() {
           </div>
           <p className="phone-channel-note">
             <Icon name="phone" />
-            {siteContent.contact.phoneOnlyNote}
+            Call or text only. Not on Whatsapp
           </p>
         </article>
 
-        <article className="contact-route contact-route--general">
-          <div className="contact-route__top">
-            <a className="contact-route__icon instagram-colour" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="View Imam Zaniar on Instagram"><Icon name="instagram" /></a>
-            <p className="card-meta">Learn More About Imam Zaniar</p>
-            <span className="contact-route__number">03</span>
-          </div>
-          <h2><a className="contact-route__title-link" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer">Connect on Instagram</a></h2>
-          <p>
-            Explore reminders, community work, lectures, and updates from Imam
-            Zaniar.
-          </p>
-          <a
-            className="button button--primary"
-            href={siteContent.contact.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Instagram
-          </a>
-        </article>
+        <a className="contact-instagram-tile" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Visit @zanahmad on Instagram">
+          <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <defs><linearGradient id="contact-instagram-gradient" x1="15" y1="185" x2="180" y2="15" gradientUnits="userSpaceOnUse"><stop stopColor="#f9ce34"/><stop offset=".35" stopColor="#ee2a7b"/><stop offset="1" stopColor="#6228d7"/></linearGradient></defs>
+            <rect x="14" y="14" width="172" height="172" rx="48" stroke="url(#contact-instagram-gradient)" strokeWidth="10"/>
+            <circle cx="100" cy="95" r="36" stroke="url(#contact-instagram-gradient)" strokeWidth="10"/>
+            <circle cx="148" cy="48" r="9" fill="url(#contact-instagram-gradient)"/>
+          </svg>
+          <span>@zanahmad</span>
+        </a>
       </section>
 
       <section
