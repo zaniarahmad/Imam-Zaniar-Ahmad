@@ -51,6 +51,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID || 'G-KLS3Q0KPD9';
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-KJ822DDV';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || 'z0vdb3ksnf';
   const personJsonLd = {
@@ -154,7 +155,20 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             />
           </noscript>
         ) : null}
-        {/* GA4 is configured by GTM; a second gtag loader duplicates downloads and page views. */}
+        {ga4Id ? (
+          <Script id="google-analytics-fallback" strategy="lazyOnload">
+            {`(function(id){
+var existing=Array.from(document.scripts).some(function(s){return s.src.indexOf('/gtag/js')!==-1&&s.src.indexOf(id)!==-1;});
+if(existing)return;
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+var script=document.createElement('script');script.async=true;
+script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+document.head.appendChild(script);
+window.gtag('js',new Date());window.gtag('config',id,{anonymize_ip:true});
+})(${JSON.stringify(ga4Id)});`}
+          </Script>
+        ) : null}
         <ConversionTracking />
         <script
           type="application/ld+json"
