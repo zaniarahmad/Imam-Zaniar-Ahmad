@@ -11331,6 +11331,12 @@ body {
 }
 
 /* Final image crops override earlier page-specific media rules. */
+.responsive-nikkah-guide .nikah-mobile-guide { display: grid; gap: 1rem; margin-block: 1.5rem; }
+.responsive-nikkah-guide .nikah-mobile-guide__page { background: #fffdf8; background-image: none; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 20px; }
+.responsive-nikkah-guide .nikah-mobile-guide__overview { display: grid; grid-template-columns: 1fr; }
+.responsive-nikkah-guide h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.responsive-nikkah-guide p, .responsive-nikkah-guide li { font-size: 1rem; line-height: 1.65; }
+.responsive-guide-logo { display: block; width: 220px; max-width: 80%; height: auto; margin: 1.5rem auto; }
 .contact-guide { margin-block: 2rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 28px; background: var(--paper); }
 .contact-guide h2 { margin-block: .6rem; font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .contact-guide > .content-actions { margin-top: 1rem; }

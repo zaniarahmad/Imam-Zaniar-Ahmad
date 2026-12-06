@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import ResponsiveGuide from '../components/responsive-guide';
 
 import Icon from '../components/ui-icon';
 import OntarioServiceMap from '../components/ontario-service-map';
@@ -574,105 +575,7 @@ export default function NikahPage() {
         </div>
       </section>
 
-      <section className="nikah-pdf-section" id="guide-preview">
-        <div className="nikah-pdf-section__heading">
-          <div>
-            <span className="eyebrow eyebrow--light">By Imam Zaniar Ahmad</span>
-            <h2>Read The Simple Nikkah Guide</h2>
-            <p>
-              Browse the complete guide below, download a copy, or continue to
-              the searchable planning notes after the document.
-            </p>
-          </div>
-          <a
-            className="button button--cream"
-            href={siteContent.guide.downloadPath}
-            download="nikah-guide.pdf"
-          >
-            Download the Nikah Guide
-          </a>
-        </div>
-        <div className="nikah-pdf-frame">
-          <iframe
-            src={`${siteContent.guide.downloadPath}#view=FitH&toolbar=1&navpanes=0`}
-            title="The Simple Nikkah Guide by Imam Zaniar Ahmad"
-            loading="lazy"
-          />
-        </div>
-        <div className="nikah-mobile-guide" aria-label="Mobile edition of The Simple Nikkah Guide">
-          <article className="nikah-mobile-guide__page">
-            <header>
-              <span>Page 1 of 3</span>
-              <h3>A Complete Overview</h3>
-            </header>
-            <div className="nikah-mobile-guide__overview">
-              {mobileGuideOverview.map((item) => (
-                <section key={item.title}>
-                  <b>{item.number}</b>
-                  <div>
-                    <h4>{item.title}</h4>
-                    <ul>
-                      {item.items.map((detail) => <li key={detail}>{detail}</li>)}
-                    </ul>
-                  </div>
-                </section>
-              ))}
-            </div>
-            <p className="nikah-mobile-guide__note">
-              <strong>Important:</strong> A Nikah alone is not automatically a legal marriage in Ontario. For one ceremony that is both religious and legal, use a registered marriage officiant.
-            </p>
-          </article>
-
-          <article className="nikah-mobile-guide__page">
-            <header>
-              <span>Page 2 of 3</span>
-              <h3>Get Your Ontario Marriage Licence</h3>
-            </header>
-            <ol className="nikah-mobile-guide__steps">
-              {mobileGuideLicenceSteps.map(([title, description], index) => (
-                <li key={title}>
-                  <b>{index + 1}</b>
-                  <div><h4>{title}</h4><p>{description}</p></div>
-                </li>
-              ))}
-            </ol>
-            <div className="nikah-mobile-guide__links">
-              <a href="https://www.ontario.ca/page/apply-marriage-licence-online" target="_blank" rel="noreferrer noopener">Apply for the marriage licence</a>
-              <a href="https://www.ontario.ca/page/how-get-copy-ontario-marriage-certificate-online" target="_blank" rel="noreferrer noopener">Order the marriage certificate</a>
-            </div>
-          </article>
-
-          <article className="nikah-mobile-guide__page">
-            <header>
-              <span>Page 3 of 3</span>
-              <h3>Complete the Islamic Nikah Requirements</h3>
-            </header>
-            <div className="nikah-mobile-guide__requirements">
-              {mobileGuideRequirements.map(([title, description], index) => (
-                <section key={title}>
-                  <b>{index + 1}</b>
-                  <div><h4>{title}</h4><p>{description}</p></div>
-                </section>
-              ))}
-            </div>
-            <div className="nikah-mobile-guide__checklist">
-              <h4>Bring on the day</h4>
-              <ul>
-                <li>Mahr details</li>
-                <li>Witness names</li>
-                <li>Marriage licence, if using legal officiation</li>
-                <li>Bride and groom names</li>
-                <li>Any required identification or forms</li>
-                <li>Wali contact or representation details</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <p className="nikah-pdf-section__fallback">
-          If the document viewer is unavailable on your device,{' '}
-          <a href={siteContent.guide.downloadPath}>open the Nikah Guide PDF directly</a>.
-        </p>
-      </section>
+      <section className="contact-guide" id="guide-preview"><h2>The Simple Nikkah Guide</h2><ResponsiveGuide /><a className="button button--ghost" href={siteContent.guide.downloadPath} target="_blank" rel="noopener noreferrer">Open Printable PDF</a></section>
 
       <section className="nikah-guide-content" id="guide">
         <header className="nikah-guide-content__intro">
