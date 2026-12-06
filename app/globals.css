@@ -11337,6 +11337,14 @@ body {
 .contact-guide__viewer { margin-top: 1.25rem; }
 .contact-guide__viewer iframe { display: block; width: 100%; height: min(70vh, 720px); min-height: 360px; border: 1px solid var(--line); border-radius: 12px; }
 .contact-guide__viewer p { margin-top: .5rem; font-size: .85rem; }
+.contact-guide__mobile { display: none; }
+@media (max-width: 820px) {
+  .contact-guide__mobile { display: block; }
+  .contact-guide__mobile ul { padding-left: 1.1rem; margin-block: 1rem; }
+  .contact-guide__mobile li { list-style: disc; margin-block: .35rem; }
+  .contact-guide .button { max-width: 100%; white-space: normal; text-align: center; }
+  .contact-guide > .content-actions .button { background: transparent; color: var(--forest); box-shadow: none; border: 1px solid var(--line); }
+}
 @media (max-width: 820px) {
   .home-page .hero--home { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; }
   .home-page .hero__copy, .home-page .hero__visual { display: contents; }
