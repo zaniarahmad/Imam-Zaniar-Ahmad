@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import Icon from '../components/ui-icon';
+import ContactGuide from '../components/contact-guide';
 import { buildMetadata } from '../../lib/metadata';
 import { siteContent } from '../../lib/site-content';
 
@@ -219,6 +220,8 @@ export default function ContactPage() {
           />
         </div>
       </aside>
+
+      <ContactGuide pdfPath={siteContent.guide.downloadPath} />
 
       <section className="contact-prep">
         <div className="contact-prep__heading">

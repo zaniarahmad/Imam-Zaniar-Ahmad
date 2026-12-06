@@ -11331,6 +11331,12 @@ body {
 }
 
 /* Final image crops override earlier page-specific media rules. */
+.contact-guide { margin-block: 2rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 28px; background: var(--paper); }
+.contact-guide h2 { margin-block: .6rem; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.contact-guide > .content-actions { margin-top: 1rem; }
+.contact-guide__viewer { margin-top: 1.25rem; }
+.contact-guide__viewer iframe { display: block; width: 100%; height: min(70vh, 720px); min-height: 360px; border: 1px solid var(--line); border-radius: 12px; }
+.contact-guide__viewer p { margin-top: .5rem; font-size: .85rem; }
 @media (max-width: 820px) {
   .home-page .hero--home { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; }
   .home-page .hero__copy, .home-page .hero__visual { display: contents; }
