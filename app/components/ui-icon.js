@@ -214,12 +214,12 @@ export default function Icon({ name, className = '' }) {
     return (
       <Image
         src={`/images/icons/${filename}.webp`}
-        width={24}
-        height={24}
+        width={64}
+        height={64}
+        sizes="64px"
         alt=""
         aria-hidden="true"
         className={`icon icon--dimensional ${className}`.trim()}
-        unoptimized
       />
     );
   }

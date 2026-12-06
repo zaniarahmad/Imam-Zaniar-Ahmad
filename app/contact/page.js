@@ -33,6 +33,7 @@ export default function ContactPage() {
             width={1206}
             height={1491}
             priority
+            quality={70}
             sizes="(max-width: 820px) 92vw, 40vw"
           />
           <figcaption>Choose your service below to use the correct booking method.</figcaption>
@@ -46,7 +47,7 @@ export default function ContactPage() {
             <p className="card-meta">Nikah and Marriage Officiation</p>
             <span className="contact-route__number">01</span>
           </div>
-          <h2>Book a Nikah</h2>
+          <h2><a className="contact-route__title-link" href={siteContent.contact.nikahBookingForm} target="_blank" rel="noopener noreferrer" data-analytics-lead-type="nikah">Book a Nikah</a></h2>
           <p>
             Use the booking form for a religious Nikah, Ontario
             legal marriage officiation, or both services together.
@@ -140,11 +141,11 @@ export default function ContactPage() {
 
         <article className="contact-route contact-route--general">
           <div className="contact-route__top">
-            <span className="contact-route__icon instagram-colour"><Icon name="instagram" /></span>
+            <a className="contact-route__icon instagram-colour" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="View Imam Zaniar on Instagram"><Icon name="instagram" /></a>
             <p className="card-meta">Learn More About Imam Zaniar</p>
             <span className="contact-route__number">03</span>
           </div>
-          <h2>Connect on Instagram</h2>
+          <h2><a className="contact-route__title-link" href={siteContent.contact.instagram} target="_blank" rel="noopener noreferrer">Connect on Instagram</a></h2>
           <p>
             Explore reminders, community work, lectures, and updates from Imam
             Zaniar.
