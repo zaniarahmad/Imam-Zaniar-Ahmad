@@ -1,18 +1,29 @@
 import './globals.css';
+import './typography.css';
 
 import Link from 'next/link';
 import Script from 'next/script';
-import { Manrope } from 'next/font/google';
+import localFont from 'next/font/local';
 import ActiveNavLink from './components/active-nav-link';
 import ConversionTracking from './components/conversion-tracking';
 import MobileNavigation from './components/mobile-navigation';
 import SiteBrand from './components/site-brand';
 import { siteContent, sitePathLinks } from '../lib/site-content';
 
-const manrope = Manrope({
-  subsets: ['latin'],
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '200 800',
   variable: '--font-body',
   display: 'swap',
+});
+
+const newsreader = localFont({
+  src: './fonts/newsreader-italic-latin.woff2',
+  weight: '200 800',
+  style: 'italic',
+  variable: '--font-accent',
+  display: 'swap',
+  preload: false,
 });
 
 const primaryLinks = [
@@ -122,7 +133,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${jakarta.variable} ${newsreader.variable}`}>
       <head>
         {gtmId ? (
           <Script id="google-tag-manager" strategy="afterInteractive">
