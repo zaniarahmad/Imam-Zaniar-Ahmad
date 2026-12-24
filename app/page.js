@@ -75,12 +75,11 @@ export default function Home() {
           </p>
 
           <div className="hero__secondary-actions">
-            <Link className="hero-guide-cta" href="/nikah#guide-preview">
-              <span>
-                <small>Free wedding resource</small>
-                Get The Simple Nikkah Guide
-              </span>
-              <span aria-hidden="true">&rarr;</span>
+            <Link className="hero-guide-cta" href="/nikah#guide-preview" aria-label="Read The Simple Nikkah Guide, a free wedding resource">
+              <span>Free Nikkah Guide</span>
+              <svg className="hero-guide-cta__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
             </Link>
           </div>
         </div>
