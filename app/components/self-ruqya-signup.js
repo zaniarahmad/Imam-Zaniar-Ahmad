@@ -34,11 +34,6 @@ export default function SelfRuqyaSignup() {
         setError(data.error || 'Your request could not be completed. Please try again.');
         return;
       }
-      if (action === 'subscribe-only') {
-        if (!(await response.json()).subscribed) throw new Error();
-        setSubscribed(true);
-        return;
-      }
       if (!response.headers.get('content-type')?.startsWith('application/pdf')) throw new Error();
       objectUrl.current = URL.createObjectURL(await response.blob());
       if (action === 'download-subscribe') setSubscribed(true);
@@ -58,9 +53,14 @@ export default function SelfRuqyaSignup() {
 
   return (
     <section id="self-ruqya-download" className="ruqya-download" aria-labelledby="self-ruqya-download-title">
-      <span className="ruqya-download__label">Free PDF guide</span>
-      <h2 id="self-ruqya-download-title">Get the Self-Ruqya Guide</h2>
-      <p>Read along in Arabic with the verses and duas. The guide also includes pronunciation, English meanings, and audio links.</p>
+      <div className="ruqya-download__details">
+        <h2 id="self-ruqya-download-title">Get the Free Self-Ruqya Guide</h2>
+        <ul className="ruqya-download__features">
+          <li><strong>Arabic verses and duas</strong> to read along</li>
+          <li>Pronunciation and English meanings</li>
+          <li>Audio links to listen along</li>
+        </ul>
+      </div>
       {downloadUrl ? (
         <div className={styles.signupStatus} role="status">
           <p>Your guide is ready. If the download didn’t start, you can save the PDF or open it first.</p>
@@ -75,14 +75,12 @@ export default function SelfRuqyaSignup() {
           <label htmlFor="self-ruqya-email">Email address</label>
           <div className={styles.emailRow + ' ruqya-download__email'}>
             <input id="self-ruqya-email" type="email" name="email" autoComplete="email" maxLength={254} required />
-            <button type="submit" value="download-subscribe" disabled={Boolean(busy)}>{busy === 'download-subscribe' ? 'Getting your guide…' : 'Get PDF + subscribe'}</button>
+            <button type="submit" value="download-only" disabled={Boolean(busy)} aria-busy={busy === 'download-only'}>{busy === 'download-only' ? 'Preparing…' : 'Download PDF'}</button>
           </div>
-          <p className={styles.signupNote}>Subscribing signs you up for occasional emails from Imam Zaniar Ahmad about new articles and website resources, not book updates. You can unsubscribe at any time. <Link href="/contact">Contact</Link> · <Link href="/privacy">Privacy</Link></p>
           <div className="ruqya-download__alternatives">
-            <button type="submit" value="download-only" disabled={Boolean(busy)}>{busy === 'download-only' ? 'Getting your guide…' : 'PDF only'}</button>
-            <button type="submit" value="subscribe-only" disabled={Boolean(busy)}>{busy === 'subscribe-only' ? 'Subscribing…' : 'Subscribe without downloading'}</button>
+            <button type="submit" value="download-subscribe" disabled={Boolean(busy)} aria-describedby="self-ruqya-updates-note">{busy === 'download-subscribe' ? 'Preparing…' : 'Download & subscribe'}</button>
           </div>
-          {subscribed && <p className={styles.signupStatus} role="status">You’re signed up for website updates. No PDF was downloaded.</p>}
+          <p id="self-ruqya-updates-note" className={styles.signupNote + ' ruqya-download__note'}>Optional emails on new articles from Imam Zaniar Ahmad. Unsubscribe anytime. <Link href="/contact">Contact</Link> · <Link href="/privacy">Privacy</Link></p>
           <div className={styles.honeypot} aria-hidden="true">
             <label>Leave this field blank<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
           </div>

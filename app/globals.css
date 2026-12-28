@@ -7644,8 +7644,11 @@ body {
 .editorial-article > .ruqya-warning { margin: 1.5rem auto 0; }
 
 .ruqya-download {
-  margin: 1.25rem 0 1.5rem;
-  padding: clamp(1rem, 3vw, 1.8rem);
+  display: grid;
+  align-items: center;
+  gap: 0.85rem clamp(1rem, 3vw, 2.2rem);
+  margin: 1rem 0 1.25rem;
+  padding: clamp(0.9rem, 2.2vw, 1.35rem);
   scroll-margin-top: 6rem;
   border-radius: 18px;
   background: #183c30;
@@ -7653,28 +7656,45 @@ body {
   text-align: start;
   min-width: 0;
 }
-.ruqya-download__label {
-  color: #e4c98c;
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.ruqya-download h2 {
+  margin: 0 0 0.5rem;
+  color: inherit;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  line-height: 1.15;
 }
-.ruqya-download h2 { margin: 0.35rem 0 0.45rem; color: inherit; font-size: clamp(1.35rem, 3vw, 2.05rem); }
-.ruqya-download > p { margin: 0; color: #e2e9df; }
-.ruqya-download form { margin-top: 1rem; max-width: none; }
+.ruqya-download__features {
+  display: grid;
+  gap: 0.18rem;
+  list-style: disc outside;
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  color: #e2e9df;
+  font-size: 0.875rem;
+  line-height: 1.42;
+}
+.ruqya-download__features li::marker { color: #e4c98c; }
+.ruqya-download__features strong { color: #f4dfaa; }
+.ruqya-download form { min-width: 0; margin-top: 0; max-width: none; }
+.ruqya-download form > label:first-child { margin-bottom: 0.35rem; font-size: 0.875rem; }
+.ruqya-download .ruqya-download__email { flex-direction: row; gap: 0.25rem; padding: 0.25rem; }
+.ruqya-download__email input { padding: 0.5rem 0.6rem; }
+.ruqya-download__email button { min-height: 44px; padding: 0.5rem 0.7rem; font-size: 0.875rem; }
+.ruqya-download .ruqya-download__note { margin: 0; font-size: 0.75rem; line-height: 1.4; }
+@media (min-width: 720px) {
+  .ruqya-download { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
 .ruqya-download__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin-top: 0.7rem; }
 .ruqya-download__open { color: #fffdf8; text-decoration: underline; text-underline-offset: 3px; }
-.ruqya-download__alternatives { display: flex; flex-wrap: wrap; gap: 0.25rem 1.15rem; margin-top: 0.45rem; }
+.ruqya-download__alternatives { margin-top: 0.15rem; }
 .ruqya-download__alternatives button {
   border: 0;
-  padding: 0.55rem 0;
-  min-height: 44px;
+  padding: 0.35rem 0;
+  min-height: 32px;
   background: transparent;
   color: #fffdf8;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font: 650 0.875rem var(--sans);
+  font: 650 0.8125rem var(--sans);
   cursor: pointer;
 }
 .ruqya-download__alternatives button:disabled { opacity: 0.7; cursor: wait; }
