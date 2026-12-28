@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <p>When you select “Keep me updated” on the upcoming book page, your email address, signup date, website source and consent record are saved in a private shared list for Sheikh Alaa Elsayed and Imam Zaniar Ahmad. The list is stored using Neon and used for previews, launch updates and release information about Happily Ever After. It is separate from service-booking enquiries. Each book-update email should include an unsubscribe link. You may also request removal by contacting Imam Zaniar through the contact page.</p>
         <p>The subscriber dashboard requires administrator sign-in. Subscriber addresses are not sent as analytics event parameters. Short-lived, hashed request identifiers are used to limit signup spam.</p>
         <h2>Free Guides and Website Updates</h2>
-        <p>When you request the Self-Ruqya Guide or subscribe to website updates, we save your email and the date of your choice in a private Neon database, apart from the book launch list. You can choose to only download the guide, only subscribe, or do both. You can ask to be removed through the contact page.</p>
+        <p>When you request the Self-Ruqya Guide or subscribe to website updates, we save your email and the date of your choice in a private Neon database, apart from the book launch list. You can download the guide on its own or choose to subscribe to website updates when you download it. You can ask to be removed through the contact page.</p>
         <h2>No Native Contact Form</h2>
         <p>
           This website does not collect booking details through its own contact
