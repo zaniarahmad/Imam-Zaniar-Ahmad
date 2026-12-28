@@ -7692,6 +7692,9 @@ body {
 .editorial-article__body [data-priority="red"] { --priority: #a73f51; --priority-bg: #f9e9e9; }
 .editorial-article__body [data-priority="yellow"] { --priority: #9a6a14; --priority-bg: #fbf1d7; }
 .editorial-article__body [data-priority="green"] { --priority: #3e7656; --priority-bg: #e6f2e8; }
+@media (max-width: 360px) {
+  .editorial-article__body [data-priority] { font-size: 0.75rem; padding-inline: 0.4em; font-weight: 700; }
+}
 
 .editorial-article__header {
   max-width: 950px;
