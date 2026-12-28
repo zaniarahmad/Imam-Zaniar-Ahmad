@@ -7665,13 +7665,29 @@ body {
 .ruqya-download form { margin-top: 1rem; max-width: none; }
 .ruqya-download__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin-top: 0.7rem; }
 .ruqya-download__open { color: #fffdf8; text-decoration: underline; text-underline-offset: 3px; }
+.ruqya-download__alternatives { display: flex; flex-wrap: wrap; gap: 0.25rem 1.15rem; margin-top: 0.45rem; }
+.ruqya-download__alternatives button {
+  border: 0;
+  padding: 0.55rem 0;
+  min-height: 44px;
+  background: transparent;
+  color: #fffdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: 650 0.875rem var(--sans);
+  cursor: pointer;
+}
+.ruqya-download__alternatives button:disabled { opacity: 0.7; cursor: wait; }
 .editorial-article__body .ruqya-download-return { color: #fffdf8; text-decoration: none; }
 .editorial-article__body .editorial-article__bullets { padding-inline-start: 1.3rem; list-style: disc outside; }
 .editorial-article__body [data-priority] {
   border-inline-start: 4px solid var(--priority);
-  padding: 0.55em 0.7em;
+  padding: 0.52em 0.65em;
   border-radius: 0 9px 9px 0;
   background: var(--priority-bg);
+  font-size: clamp(0.875rem, 3.3vw, 1.32rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 .editorial-article__body [data-priority="red"] { --priority: #a73f51; --priority-bg: #f9e9e9; }
 .editorial-article__body [data-priority="yellow"] { --priority: #9a6a14; --priority-bg: #fbf1d7; }

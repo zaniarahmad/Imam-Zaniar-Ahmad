@@ -47,17 +47,27 @@ export async function POST(request) {
   if (email.length > 254 || !/^[a-z0-9.!#$%&'*+\/=?^_\x60{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(email)) {
     return fail('Enter a valid email address.', 400);
   }
+  const legacy = payload.action === undefined;
+  if (!legacy && !['download-subscribe', 'download-only', 'subscribe-only'].includes(payload.action)) {
+    return fail('Choose a download or subscribe option.', 400);
+  }
+  const download = payload.action !== 'subscribe-only';
+  const updates = legacy ? payload.updates === true : payload.action !== 'download-only';
 
   let stage = 'database';
   let file;
   try {
     await prepareGuideTables();
     if (await isGuideRateLimited(request)) return fail('Too many requests. Please try again in a few minutes.', 429, { 'Retry-After': '600' });
-    stage = 'private storage';
-    file = await get(filename, { access: 'private', useCache: false });
-    if (!file || file.statusCode !== 200 || file.blob.contentType !== 'application/pdf') throw new Error('Guide is unavailable');
+    if (download) {
+      stage = 'private storage';
+      file = await get(filename, { access: 'private', useCache: false });
+      if (!file || file.statusCode !== 200 || file.blob.contentType !== 'application/pdf') throw new Error('Guide is unavailable');
+    }
     stage = 'save signup';
-    await recordGuideRequest(email, payload.updates === true);
+    await recordGuideRequest(email, { download, updates, legacy });
+
+    if (!download) return Response.json({ subscribed: true }, { headers: privateHeaders });
 
     return new Response(file.stream, { headers: {
       ...privateHeaders,
@@ -68,6 +78,6 @@ export async function POST(request) {
   } catch {
     if (file?.stream) await file.stream.cancel().catch(() => {});
     console.error('Self-ruqya guide download unavailable:', stage);
-    return fail('The guide is temporarily unavailable. Please try again shortly.', 503);
+    return fail(download ? 'The guide is temporarily unavailable. Please try again shortly.' : 'Website signup is temporarily unavailable. Please try again shortly.', 503);
   }
 }
