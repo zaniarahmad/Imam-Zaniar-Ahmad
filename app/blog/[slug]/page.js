@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import ReadingProgress from '../../components/reading-progress';
+import SelfRuqyaSignup from '../../components/self-ruqya-signup';
 import Icon from '../../components/ui-icon';
 import { parseArticleMarkdown } from '../../../lib/blog-markdown';
 import { buildBreadcrumbJsonLd, buildMetadata } from '../../../lib/metadata';
@@ -66,12 +67,12 @@ export function generateMetadata({ params }) {
 
 function renderInline(text) {
   return text
-    .split(/(\[[^\]]+\]\((?:https?:\/\/|mailto:|tel:)[^\s)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|imamzaniarahmad\.com)/g)
+    .split(/(\[[^\]]+\]\((?:(?:https?:\/\/|mailto:|tel:)[^\s)]+|#[a-z0-9-]+)\)|\*\*[^*]+\*\*|\*[^*]+\*|imamzaniarahmad\.com)/g)
     .filter(Boolean)
     .map((part, index) => {
-      const link = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:)[^\s)]+)\)$/);
+      const link = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:)[^\s)]+|#[a-z0-9-]+)\)$/);
       if (link) {
-        return <a key={`${part}-${index}`} href={link[2]}>{link[1]}</a>;
+        return <a key={`${part}-${index}`} href={link[2]} className={link[2] === '#self-ruqya-download' ? 'button button--primary ruqya-download-return' : undefined}>{link[1]}</a>;
       }
       if (part.startsWith('**') && part.endsWith('**')) {
         return <strong key={`${part}-${index}`}>{part.slice(2, -2)}</strong>;
@@ -89,7 +90,8 @@ function renderInline(text) {
 function ArticleBlock({ block }) {
   if (block.type === 'heading') {
     const Heading = block.level === 3 ? 'h3' : 'h2';
-    return <Heading id={block.id}>{renderInline(block.text)}</Heading>;
+    const priority = block.text.match(/^(?:🔴 Red|🟡 Yellow|🟢 Green):/)?.[0].split(' ')[1].slice(0, -1).toLowerCase();
+    return <Heading id={block.id} data-priority={priority}>{renderInline(block.text)}</Heading>;
   }
 
   if (block.type === 'question') {
@@ -98,7 +100,7 @@ function ArticleBlock({ block }) {
 
   if (block.type === 'quote') {
     return (
-      <blockquote className="editorial-article__quote">
+      <blockquote className={isRuqyaWarning(block) ? 'ruqya-warning' : 'editorial-article__quote'}>
         {block.lines.filter(Boolean).map((line, index) => {
           const isArabic = /[\u0600-\u06ff]/.test(line);
           return (
@@ -118,13 +120,23 @@ function ArticleBlock({ block }) {
       </ol>
     );
   }
+  if (block.type === 'unordered-list') {
+    return <ul className="editorial-article__bullets">{block.items.map((item, index) => <li key={index}>{renderInline(item)}</li>)}</ul>;
+  }
 
   return <p>{renderInline(block.text)}</p>;
 }
 
+function isRuqyaWarning(block) {
+  return block.type === 'quote' && block.lines[0]?.startsWith('**Important: Please do not contact me for ruqya.**');
+}
+
 function RichArticle({ post }) {
   const markdownPath = path.join(process.cwd(), 'content', 'blog', `${post.slug}.md`);
-  const blocks = parseArticleMarkdown(readFileSync(markdownPath, 'utf8'));
+  const parsed = parseArticleMarkdown(readFileSync(markdownPath, 'utf8'));
+  const showGuide = post.guideDownload === 'self-ruqya';
+  const warnings = showGuide ? parsed.filter(isRuqyaWarning) : [];
+  const blocks = showGuide ? parsed.filter((block) => !isRuqyaWarning(block)) : parsed;
   const contents = blocks.filter((block) => block.type === 'heading' && block.level === 2);
   const articleUrl = `${siteContent.siteUrl}/blog/${post.slug}`;
   const articleJsonLd = {
@@ -143,7 +155,7 @@ function RichArticle({ post }) {
     publisher: { '@id': `${siteContent.siteUrl}/#person` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
   };
-  const faqJsonLd = {
+  const faqJsonLd = post.faq?.length ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: post.faq.map((item) => ({
@@ -151,7 +163,7 @@ function RichArticle({ post }) {
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
-  };
+  } : null;
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', item: siteContent.siteUrl },
     { name: 'Blog', item: `${siteContent.siteUrl}/blog` },
@@ -163,7 +175,7 @@ function RichArticle({ post }) {
     <>
       <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      {faqJsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <article className="editorial-article">
@@ -173,6 +185,8 @@ function RichArticle({ post }) {
           </nav>
           <span className="eyebrow">{post.category}</span>
           <h1>{post.title}</h1>
+          {showGuide && warnings[0] ? <ArticleBlock block={warnings[0]} /> : null}
+          {showGuide ? <SelfRuqyaSignup /> : null}
           <p className="editorial-article__deck">{post.excerpt}</p>
           <div className="editorial-article__byline">
             <Image src={siteContent.photos.portrait} alt="Imam Zaniar Ahmad" width={1206} height={1502} sizes="52px" priority />
@@ -210,7 +224,7 @@ function RichArticle({ post }) {
               />
             ) : null}
           </div>
-          <figcaption>{post.coverCaption}</figcaption>
+          <figcaption>{post.coverCaption}{post.coverCredit ? <> <a href={post.coverCredit.href}>{post.coverCredit.label}</a>.</> : null}</figcaption>
         </figure>
 
         <div className="editorial-article__layout">
@@ -241,10 +255,15 @@ function RichArticle({ post }) {
             </div>
             <div className="editorial-article__cta">
               <span className="card-icon"><Icon name="book" /></span>
+              {showGuide ? <>
+                <h2>Free Self-Ruqya Guide</h2>
+                <a className="button button--primary" href="#self-ruqya-download">Get the PDF</a>
+              </> : <>
               <h2>Preparing for Your Nikah?</h2>
               <p>Use the free Simple Nikkah Guide or contact Imam Zaniar to discuss your ceremony.</p>
               <Link className="button button--primary" href="/nikah#guide-preview">Get the Free Guide</Link>
               <Link className="text-link" href="/contact">Book a Nikah <span aria-hidden="true">&rarr;</span></Link>
+              </>}
             </div>
             {post.officialVenueLink || post.relatedLocationLink ? (
               <div className="editorial-article__resources">
@@ -263,6 +282,7 @@ function RichArticle({ post }) {
             ) : null}
           </aside>
         </div>
+        {showGuide && warnings.length > 1 ? <ArticleBlock block={warnings[warnings.length - 1]} /> : null}
       </article>
     </>
   );
@@ -328,6 +348,7 @@ function LegacyArticle({ post }) {
 export default function BlogArticlePage({ params }) {
   const post = siteContent.blogPosts.find((entry) => entry.slug === params.slug);
   if (!post) notFound();
+  if (post.guideDownload) return <div className="page-shell"><RichArticle post={post} /></div>;
 
   const related=siteContent.blogPosts.filter(p=>p.slug!==post.slug&&p.category===post.category).slice(0,3);
   return <div className="page-shell">{post.markdown ? <RichArticle post={post} /> : <LegacyArticle post={post} />}<section className="section"><h2>Continue exploring {post.category}</h2><Link href={categoryUrl(post.category)}>Browse all {post.category} articles</Link><ul>{related.map(p=><li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>)}</ul></section></div>;

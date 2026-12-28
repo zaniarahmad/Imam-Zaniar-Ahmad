@@ -19,5 +19,13 @@ export default function SubscriberDashboard(){
    </>:status==='loading'?<p role="status">Loading securely…</p>:<form onSubmit={signIn} className={styles.login}><h2>{setup?'Set up administrator access':'Sign in'}</h2><label>Email address<input name="email" type="email" required autoComplete="username" /></label><label>Password<input name="password" type="password" required minLength={setup?12:1} maxLength={128} autoComplete={setup?'new-password':'current-password'} /></label>{setup?<label>One-time setup code<input name="code" type="password" required autoComplete="off" /></label>:null}<button type="submit" className="button button--primary" disabled={status==='saving'}>{status==='saving'?'Please wait…':setup?'Create my administrator account':'Sign in'}</button><button type="button" className={styles.setupLink} onClick={()=>{setSetup(!setup);setMessage('');}}>{setup?'Back to sign in':'Initial administrator setup'}</button><p role="status">{message}</p></form>}
  {rows && <details><summary>Campaign and referral details</summary><p>Latest signup details for each website. A blank referrer can mean a direct visit or a browser that did not share it.</p><ul>{visible.map(row => <li key={row.id}>{row.email}<ul>{row.sources.map(site => {const a=row.attribution?.[site] || {};return <li key={site}>{labels[site]}: {[a.utm_source && `Source: ${a.utm_source}`,a.utm_medium && `Medium: ${a.utm_medium}`,a.utm_campaign && `Campaign: ${a.utm_campaign}`,a.referrer && `Referrer: ${a.referrer}`].filter(Boolean).join(' · ') || 'No campaign or referrer recorded'}</li>;})}</ul></li>)}</ul></details>}
  {!rows && <p><Link href="/admin/book-subscribers/reset">Reset my password</Link></p>}
+ {rows && <section>
+   <h2>Website signups</h2>
+   <p>Separate from book subscribers. Use only the opted-in list for general website updates.</p>
+   <div className={styles.toolbar}>
+     <a className="button button--primary" href="/api/admin/website/guide-signups?list=updates">Export website mailing list</a>
+     <a className="button button--ghost" href="/api/admin/website/guide-signups">Export all guide requests</a>
+   </div>
+ </section>}
  </section>;
 }
