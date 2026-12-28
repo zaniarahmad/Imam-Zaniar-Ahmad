@@ -55,8 +55,11 @@ export default function SelfRuqyaSignup() {
       <p>Enter your email to download the guide right away.</p>
       {downloadUrl ? (
         <div className={styles.signupStatus} role="status">
-          <p>Your guide is ready. If the download didn’t start, use the link below.</p>
-          <a className="button button--gold ruqya-download__save" href={downloadUrl} download={filename}>Save PDF</a>
+          <p>Your guide is ready. If the download didn’t start, you can save the PDF or open it first.</p>
+          <div className="ruqya-download__actions">
+            <a className="button button--gold" href={downloadUrl} download={filename}>Save PDF</a>
+            <a className="ruqya-download__open" href={downloadUrl} target="_blank" rel="noopener">Open PDF</a>
+          </div>
         </div>
       ) : (
         <form className={styles.signupForm} onSubmit={submit} data-clarity-mask="true">

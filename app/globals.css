@@ -7663,7 +7663,8 @@ body {
 .ruqya-download h2 { margin: 0.35rem 0 0.45rem; color: inherit; font-size: clamp(1.35rem, 3vw, 2.05rem); }
 .ruqya-download > p { margin: 0; color: #e2e9df; }
 .ruqya-download form { margin-top: 1rem; max-width: none; }
-.ruqya-download__save { margin-top: 0.7rem; }
+.ruqya-download__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin-top: 0.7rem; }
+.ruqya-download__open { color: #fffdf8; text-decoration: underline; text-underline-offset: 3px; }
 .editorial-article__body .ruqya-download-return { color: #fffdf8; text-decoration: none; }
 .editorial-article__body .editorial-article__bullets { padding-inline-start: 1.3rem; list-style: disc outside; }
 .editorial-article__body [data-priority] {
