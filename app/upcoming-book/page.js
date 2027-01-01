@@ -3,9 +3,9 @@ import { buildMetadata } from '../../lib/metadata';
 import BookSignup from './signup';
 import styles from './page.module.css';
 
-const releaseTiming = 'about two months after Ramadan 2027';
+const releaseTiming = 'April 2027';
 
-export const metadata = buildMetadata({ title: 'Happily Ever After: Upcoming Marriage Book', description: `Happily Ever After by Sheikh Alaa Elsayed and Imam Zaniar Ahmad is expected ${releaseTiming}. Preview the marriage topics and receive launch updates.`, path: '/upcoming-book' });
+export const metadata = buildMetadata({ title: 'Happily Ever After: Upcoming Marriage Book', description: `Happily Ever After by Sheikh Alaa Elsayed and Imam Zaniar Ahmad is expected in ${releaseTiming}. Preview the marriage topics and receive launch updates.`, path: '/upcoming-book' });
 const chapters = [
   { title: 'Finding the Right Person', teaser: 'Character beyond appearances. Attraction without overlooking the warning signs.', topics: ['Preparing yourself for marriage', 'Deen, character and emotional maturity', 'Attraction, green flags and warning signs', 'Choosing who someone is today'] },
   { title: 'Determining Compatibility', teaser: 'The conversations about money, family and expectations that belong before “yes.”', topics: ['Asking meaningful questions', 'Money, debt and lifestyle expectations', 'Faith, family influence and communication', 'Housing, careers, children and household roles'] },
